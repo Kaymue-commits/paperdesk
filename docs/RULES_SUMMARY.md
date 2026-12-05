@@ -52,7 +52,7 @@ Entry and submission are free. Deploying to the testnet uses **test** ugnot from
 | 2 | Public code repository | done | https://github.com/Kaymue-commits/paperdesk (public) |
 | 3 | A genuine Gno component (realm or package) | done | `realm/` (crossing functions, avl state, Render, events) |
 | 4 | README that explains what it does and how to use it | done | README: what, why, pages, diagram, API, run, limits |
-| 5 | Demo video showing the project working | file built, needs upload | /workspace/quant-bounty/video/paperdesk-demo.mp4 (see docs/DEMO.md); Jin uploads and pastes the link |
+| 5 | Demo video showing the project working | done (file in repo); upload only if the form requires a hosted video | docs/video/paperdesk-demo.mp4, raw GitHub link in docs/SUBMISSION_DRAFT.md |
 | 6 | Short description | done | docs/SUBMISSION_DRAFT.md |
 | 7 | Project name without "Gno" prefix / official-sounding branding | ok | "PaperDesk" |
 | 8 | Original work, open-source licences credited | ok | only Gno stdlib packages and the CoinGecko public API are used |

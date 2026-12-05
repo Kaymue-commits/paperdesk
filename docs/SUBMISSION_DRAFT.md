@@ -10,7 +10,7 @@ PaperDesk is a Gno realm where anyone can open a paper account with 100,000 virt
 **Live deployment (Onyx testnet, onyx-1):** https://onyx.testnets.gno.land/r/g1rrrykjgzvse5cqmswdzq525zaun6jjdylt5n82/paperdesk/v2
 **Realm path:** `gno.land/r/g1rrrykjgzvse5cqmswdzq525zaun6jjdylt5n82/paperdesk/v2`
 **Public repository:** https://github.com/Kaymue-commits/paperdesk
-**Demo video:** <paste the uploaded link here — file: /workspace/quant-bounty/video/paperdesk-demo.mp4, see docs/DEMO.md>
+**Demo video:** https://raw.githubusercontent.com/Kaymue-commits/paperdesk/master/docs/video/paperdesk-demo.mp4 (2 min, captions; also in the repo at docs/video/paperdesk-demo.mp4). If the form wants an uploaded video or a YouTube/Bilibili link, upload that same file and paste the link here.
 **Transaction evidence:** https://github.com/Kaymue-commits/paperdesk/blob/master/docs/TESTNET.md (every hash has an RPC verification link)
 **Genuine Gno component:** realm `paperdesk/v2` (crossing functions, AVL-tree state, `Render`, events, `p/nt/markdown/sanitize` and `p/nt/avl` imports).
 **Team:** individual (pseudonymous is allowed; winners complete KYC with the organizer).

@@ -6,7 +6,7 @@
 - Demo players `demo_trend`, `demo_fade`, `demo_hodl` are keys run by the author to seed the leaderboard; they are not independent users.
 - Every hash below can be checked on the public RPC: the **verify** link returns the transaction and its `success:true` result.
 
-| # | Time (Beijing) | Key | Call | Height | Tx hash | Cost (ugnot) | Result | Verify |
+| # | Time logged (Beijing) | Key | Call | Height | Tx hash | Cost (ugnot) | Result | Verify |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-06 07:47:27 CST | `jin-testnet` | `addpkg paperdesk/v2` | 1653681 | `h+s+HhhNWRb/npO8hzucq5R9AOTWL1pyicxB2LuMUn0=` |  | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x87eb3e1e184d5916ff9e93bc873b9cab947d00e4d62f5a7289cc41d8bb8c527d) |
 | 2 | 2026-12-06 07:47:28 CST | `jin-testnet` | `ListSymbol BTC` | 1653694 | `KDMyMpGjPUwD7I6dn9XpYxfkPFz3InI2GsY4Ocd1DxI=` | 237100ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x2833323291a33d4c03ec8e9d9fd5e96317e43c5cf72272361ac63839c7750f12) |
@@ -23,5 +23,11 @@
 | 13 | 2026-12-06 07:49:05 CST | `desk_fade` | `Open BTC short 10000 hedge against my own trend friend` | 1653717 | `yDToDOKfVzXPPjhauumIwcd2AqypR/PAew22xeN6kyY=` | 213400ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xc834e80ce29f5735cf3e385abae988c1c77602aca947f3c07b0db6c5e37a9326) |
 | 14 | 2026-12-06 07:49:08 CST | `desk_hodl` | `Open BTC long 50000 buy and hold, no stops, no opinions` | 1653718 | `zTYBDpZLegxpJtfPf3Eww/hPVFUmb9U+yykRXFls49M=` | 249000ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xcd36010e964b7a0c6926d7cf7f7130c3f84f5455266fd53ecb29115c596ce3d3) |
 | 15 | 2026-12-06 07:49:11 CST | `jin-testnet` | `PostPrices BTC:42938000000,ETH:1325110000,SOL:56370000` | 1653719 | `evcqyE2w6sQvEe/qWfnH6MlLAItaT7B1nXphchZwCNE=` | 237400ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x7af72ac84db0eac42f11efea59f9c7e8c94b008b5a4fb0759d7a6172167008d1) |
+| 16 | 2026-12-06 07:52:01 CST | `jin-testnet` | `PostPrices BTC:42890000000,ETH:1326200000,SOL:56360000` | 1653766 | `GLfj3uVNQ7xq8bqwT30hh1sC5dmDm4bFL/ceAFVTTJ4=` | 235000ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x18b7e3dee54d43bc6af1bab04f7d21875b02e5d9839b86c52ff71e0055534c9e) |
+| 17 | 2026-12-06 07:52:04 CST | `desk_trend` | `Close 1` | 1653767 | `KBxauN67LkkbQtYS0ZHlmFbbIP6pI7cFK8K/CpYtBTA=` | 163200ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x281c5ab8debb2e491b42d612d191e59856db20fea923b7052bc2bf0a962d0530) |
+| 18 | 2026-12-06 07:52:07 CST | `desk_fade` | `Close 3` | 1653768 | `4IchVIbhP8L8CPQuSDiOvdosRWiXCB/vvSArYn4J8fI=` | 163300ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xe087215486e13fc2fc08f42e48388ebdda2c456897081fefbd202b627e09f1f2) |
+| 19 | 2026-12-06 07:52:15 CST | `desk_fade` | `Close 4` | 1653769 | `jYyVSmS1OeLv1aeq6dlCIkA65PS0Dld7NG/ovzWo89c=` | 224700ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x8d8c954a64b539e2efd5a7aae9d94222403ae4f4b40e577b346fe8bf35a8f3d7) |
+| 20 | 2026-12-06 07:52:18 CST | `desk_trend` | `Open ETH long 12000 ETH lagging BTC, catch-up trade` | 1653770 | `Y5GK//8/cL7cvZC2BvuUEk1fY+zhdOUaau2Kml6i9io=` | 186600ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x63918affff3f70bedcbd90b606fb94124d5f63ece174e51a6aed8a9a5ea2f62a) |
+| 21 | 2026-12-06 07:52:22 CST | `desk_fade` | `Open SOL short 9000 SOL stretched vs BTC, short the extension` | 1653771 | `HshhScb37FbgiPekDgizgq1o7G2+Jmr1dUi7KJDbdXg=` | 187400ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x1ec86149c6f7ec56e088f7a40e08b382ad68ec6dbe266af57548bb2890db7578) |
 
-Total transactions: 15. Prices come from the public CoinGecko `simple/price` API.
+Total transactions: 21. Prices come from the public CoinGecko `simple/price` API.

@@ -25,10 +25,10 @@ BG, FG, ACC, DIM = (13, 17, 23), (230, 237, 243), (63, 185, 80), (139, 148, 158)
 segments = []
 
 
-def shot(name, path, w=1500, h=1000, wait=9000):
+def shot(name, path, w=1500, h=1500, wait=9000):
     out = os.path.join(work, name + ".png")
     url = BASE + path
-    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                     f"--window-size={w},{h}", f"--virtual-time-budget={wait}", f"--screenshot={out}", url],
                    check=True, capture_output=True, timeout=120)
     return out
@@ -181,15 +181,15 @@ text_scene("idea", "Why PaperDesk", [
     "$100,000 of paper money. Long or short BTC, ETH, SOL at public prices. A public note on every trade.",
     "And it shows what is special about Gno: the realm's Render() function is the entire front end."], 12)
 
-home = shot("home", "")
+home = shot("home", "", h=1500)
 page_scene("home1", home, "Live on Onyx testnet: the realm renders its own front end",
-           "Prices with change and trend, leaderboard by equity, activity feed", 9, crop=(0, 0, 1500, 760))
+           "Prices with change and trend, leaderboard by equity, activity feed", 9, crop=(0, 0, 3000, 1400))
 page_scene("home2", home, "Leaderboard and activity feed, straight from chain state",
-           "Equity = cash + collateral + unrealised P&L at the latest price", 8, crop=(0, 560, 1500, 1000))
+           "Equity = cash + collateral + unrealised P&L at the latest price", 9, crop=(0, 1380, 3000, 2800))
 
 helpp = shot("help_open", "$help&func=Open", h=1100)
 page_scene("help", helpp, "Play from the browser: every function gets a form",
-           "Connect a Gno wallet such as Adena, fill in symbol, side, size and your reason", 8, crop=(0, 0, 1500, 1000))
+           "Connect a Gno wallet such as Adena, fill in symbol, side, size and your reason", 8, crop=(0, 0, 3000, 2200))
 
 raw = open(rawlog).read().splitlines()
 steps = []
@@ -200,13 +200,13 @@ for ln in raw:
         steps.append(("out", ln))
 terminal_scene("term_tx", steps[:40], "Real transactions, real hashes", "gnokey maketx call: Open and Close on onyx-1, testnet GNOT only", hold=4)
 
-pl = shot("player", ":u/demo_trend", h=1250)
+pl = shot("player", ":u/demo_trend", h=900)
 page_scene("player", pl, "Per-player page: rank, equity, positions, trade journal",
-           "Open positions are marked to market; every trade keeps the note written at entry", 10, crop=(0, 0, 1500, 1150))
+           "Open positions are marked to market; every trade keeps the note written at entry", 10, crop=(0, 0, 3000, 1750))
 
-sy = shot("symbol", ":s/BTC", h=1100)
+sy = shot("symbol", ":s/BTC", h=850)
 page_scene("symbol", sy, "Price page: text chart and the last 30 points with feeder address",
-           "Prices come from a whitelisted feeder, with source and age shown on every page", 7, crop=(0, 0, 1500, 900))
+           "Prices come from a whitelisted feeder, with source and age shown on every page", 7, crop=(0, 0, 3000, 1700))
 
 arch_scene()
 
@@ -217,12 +217,12 @@ if testlog and os.path.exists(testlog):
             continue
         tl.append(("out", ln))
     terminal_scene("term_test", tl[:60], "23 tests: maths, access control, limits, staleness, rendering",
-                   "Including a property test for P&L and a markdown-injection test", hold=4, cps=60)
+                   "Including a property test for P&L and a markdown-injection test", hold=7, cps=60)
 
 ev = [cmdline(r.rstrip("\n").split("\t")) for r in open(os.path.join(ROOT, "docs", "tx-log.tsv")) if r.strip()]
 lines = ["%d transactions on onyx-1 so far, every one verifiable on the public RPC." % len(ev),
          "Full list with one-click verification links: docs/TESTNET.md in the repo.",
-         "", "Realm: " + PKG[len("gno.land/r/"):].replace(NS.split("/")[0], NS.split("/")[0][:12] + "…"),
+         "", "Realm: gno.land/r/" + NS.split("/")[0][:10] + "…/" + NS.split("/", 1)[1],
          "Players: demo_trend, demo_fade and demo_hodl are demo accounts run by the author."]
 text_scene("evidence", "Evidence", lines, 9)
 

@@ -10,7 +10,7 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | Realm path | `gno.land/r/g1rrrykjgzvse5cqmswdzq525zaun6jjdylt5n82/paperdesk/v2` |
 | Play from the browser | [`Join`](https://onyx.testnets.gno.land/r/g1rrrykjgzvse5cqmswdzq525zaun6jjdylt5n82/paperdesk/v2$help&func=Join) · [`Open`](https://onyx.testnets.gno.land/r/g1rrrykjgzvse5cqmswdzq525zaun6jjdylt5n82/paperdesk/v2$help&func=Open) · [`Close`](https://onyx.testnets.gno.land/r/g1rrrykjgzvse5cqmswdzq525zaun6jjdylt5n82/paperdesk/v2$help&func=Close) (needs a Gno wallet such as [Adena](https://adena.app) and free GNOT from the [faucet](https://faucet.gno.land)) |
 | Transaction evidence | [docs/TESTNET.md](docs/TESTNET.md): every transaction hash with a one-click RPC verification link |
-| Demo video | see [docs/DEMO.md](docs/DEMO.md) |
+| Demo video | [docs/video/paperdesk-demo.mp4](docs/video/paperdesk-demo.mp4) (2 min, captions) · details in [docs/DEMO.md](docs/DEMO.md) |
 | Tests | 23 tests, `cd realm && gno test .` |
 
 ## Why it exists

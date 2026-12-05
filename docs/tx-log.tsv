@@ -13,3 +13,9 @@
 2026-12-06 07:49:05 CST	onyx-1	desk_fade	Open BTC short 10000 hedge against my own trend friend	1653717	yDToDOKfVzXPPjhauumIwcd2AqypR/PAew22xeN6kyY=	213400ugnot	ok
 2026-12-06 07:49:08 CST	onyx-1	desk_hodl	Open BTC long 50000 buy and hold, no stops, no opinions	1653718	zTYBDpZLegxpJtfPf3Eww/hPVFUmb9U+yykRXFls49M=	249000ugnot	ok
 2026-12-06 07:49:11 CST	onyx-1	jin-testnet	PostPrices BTC:42938000000,ETH:1325110000,SOL:56370000	1653719	evcqyE2w6sQvEe/qWfnH6MlLAItaT7B1nXphchZwCNE=	237400ugnot	ok
+2026-12-06 07:52:01 CST	onyx-1	jin-testnet	PostPrices BTC:42890000000,ETH:1326200000,SOL:56360000	1653766	GLfj3uVNQ7xq8bqwT30hh1sC5dmDm4bFL/ceAFVTTJ4=	235000ugnot	ok
+2026-12-06 07:52:04 CST	onyx-1	desk_trend	Close 1	1653767	KBxauN67LkkbQtYS0ZHlmFbbIP6pI7cFK8K/CpYtBTA=	163200ugnot	ok
+2026-12-06 07:52:07 CST	onyx-1	desk_fade	Close 3	1653768	4IchVIbhP8L8CPQuSDiOvdosRWiXCB/vvSArYn4J8fI=	163300ugnot	ok
+2026-12-06 07:52:15 CST	onyx-1	desk_fade	Close 4	1653769	jYyVSmS1OeLv1aeq6dlCIkA65PS0Dld7NG/ovzWo89c=	224700ugnot	ok
+2026-12-06 07:52:18 CST	onyx-1	desk_trend	Open ETH long 12000 ETH lagging BTC, catch-up trade	1653770	Y5GK//8/cL7cvZC2BvuUEk1fY+zhdOUaau2Kml6i9io=	186600ugnot	ok
+2026-12-06 07:52:22 CST	onyx-1	desk_fade	Open SOL short 9000 SOL stretched vs BTC, short the extension	1653771	HshhScb37FbgiPekDgizgq1o7G2+Jmr1dUi7KJDbdXg=	187400ugnot	ok
