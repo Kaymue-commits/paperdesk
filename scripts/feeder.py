@@ -14,6 +14,7 @@ PKG = os.environ.get("PKG", "gno.land/r/paperdesk")
 KEY = os.environ.get("KEY", "dev")
 CHAIN = os.environ.get("CHAIN", "onyx-1")
 REMOTE = os.environ.get("REMOTE", "https://rpc.onyx.testnets.gno.land:443")
+PASSFILE = os.environ.get("PASSFILE", "")  # optional: keybase passphrase file (testnet keys only)
 
 
 def fetch():
@@ -34,10 +35,12 @@ def main():
         cmd = ["gnokey", "maketx", "call", "-pkgpath", PKG, "-func", "PostPrice",
                "-args", sym, "-args", str(px), "-args", f"coingecko:{cid}",
                "-gas-fee", "1000000ugnot", "-gas-wanted", "50000000",
-               "-broadcast", "-chainid", CHAIN, "-remote", REMOTE, KEY]
+               "-broadcast", "-chainid", CHAIN, "-remote", REMOTE]
+        cmd += (["-insecure-password-stdin"] if PASSFILE else []) + [KEY]
         print(" ".join(cmd) if not send else f"posting {sym} {px}")
         if send:
-            subprocess.run(cmd, check=True)
+            pw = open(PASSFILE).read() if PASSFILE else None
+            subprocess.run(cmd, check=True, input=pw, text=True, timeout=120)
 
 
 if __name__ == "__main__":
