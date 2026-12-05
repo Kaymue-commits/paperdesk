@@ -38,4 +38,13 @@ pw | timeout 120 gnokey maketx addpkg -pkgpath "$PKG" -pkgdir "$OUT" \
   -gas-fee 5000000ugnot -gas-wanted 50000000 -max-deposit 20000000ugnot \
   -broadcast -chainid "$CHAIN" -remote "$REMOTE" "${PWARGS[@]}" "$KEY"
 echo "$PKG" > "$ROOT/docs/DEPLOYED_PATH.txt"
+# Onyx/mainnet run code_submission_policy=inert: a new package is parked until an
+# approver enables it (usually seconds). Calls fail with "unexpected node" until then.
+for i in $(seq 1 40); do
+  ST=$(timeout 20 gnokey query vm/qpkgmeta_json -data "$PKG" -remote "$REMOTE" 2>/dev/null | grep -oE '"status":"[a-z]+"' || true)
+  echo "package status: ${ST:-unknown}"
+  [ "$ST" = '"status":"live"' ] && break
+  [ "$i" = 40 ] && { echo "still not live after ~10 min; ask on https://discord.com/invite/gnoland"; exit 2; }
+  sleep 15
+done
 echo "browse: $GNOWEB/r/$ADDR/$NAME  (wait a few seconds after addpkg)"
