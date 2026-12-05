@@ -53,7 +53,7 @@ func TestFormat(t *testing.T) {
 		{fmtUSD(1_234_567_890_000), "$1,234,567.89"},
 		{fmtUSD(-5_500_000), "-$5.50"},
 		{fmtUSD(0), "$0.00"},
-		{fmtPrice(97_123_456_000), "$97123.456"},
+		{fmtPrice(97_123_456_000), "$97,123.456"},
 		{fmtPrice(1_500_000), "$1.50"},
 		{fmtPrice(123), "$0.000123"},
 		{fmtPct(12_345), "1.23%"},
@@ -63,5 +63,89 @@ func TestFormat(t *testing.T) {
 		if c.got != c.want {
 			t.Fatalf("got %q want %q", c.got, c.want)
 		}
+	}
+}
+
+// TestPnlInvariants sweeps entry/exit/notional combinations and checks the
+// properties the realm relies on: no overflow, loss floored at collateral,
+// long and short are mirror images, monotonic in the exit price.
+func TestPnlInvariants(t *testing.T) {
+	entries := []int64{1, 7, 1_000, Micro, 123_456_789, 50_000 * Micro, MaxPrice}
+	exits := []int64{1, 2, 999, Micro, 99_999_999, 50_000 * Micro, 200_000 * Micro, MaxPrice}
+	notionals := []int64{Micro, 12_345_678, 1_000 * Micro, 99_999 * Micro, MaxNotional}
+	for _, n := range notionals {
+		for _, e := range entries {
+			if pnl(Long, n, e, e) != 0 || pnl(Short, n, e, e) != 0 {
+				t.Fatalf("flat price must give zero pnl (n=%d e=%d)", n, e)
+			}
+			for _, x := range exits {
+				l, s := pnl(Long, n, e, x), pnl(Short, n, e, x)
+				if l < -n || s < -n {
+					t.Fatalf("loss beyond collateral n=%d e=%d x=%d l=%d s=%d", n, e, x, l, s)
+				}
+				if x >= e && l < 0 || x <= e && l > 0 {
+					t.Fatalf("long sign wrong n=%d e=%d x=%d l=%d", n, e, x, l)
+				}
+				if l > -n && s > -n && l+s != 0 {
+					t.Fatalf("long/short not mirrored n=%d e=%d x=%d l=%d s=%d", n, e, x, l, s)
+				}
+			}
+		}
+	}
+	// monotonic in exit for a fixed entry and notional
+	var last int64 = -1 << 62
+	for x := int64(1); x <= 400; x++ {
+		p := pnl(Long, 1_000*Micro, 200*Micro, x*Micro)
+		if p < last {
+			t.Fatalf("pnl not monotonic at exit %d", x)
+		}
+		last = p
+	}
+}
+
+func TestFmtAgeAndSignedPct(t *testing.T) {
+	cases := map[int64]string{-5: "0s", 0: "0s", 59: "59s", 60: "1m", 3599: "59m", 3600: "1h 0m", 5*3600 + 12*60: "5h 12m", 86400: "1d 0h", 3*86400 + 4*3600: "3d 4h"}
+	for in, want := range cases {
+		if got := fmtAge(in); got != want {
+			t.Fatalf("fmtAge(%d)=%q want %q", in, got, want)
+		}
+	}
+	if fmtSignedPct(12_345) != "+1.23%" || fmtSignedPct(-12_345) != "-1.23%" || fmtSignedPct(0) != "0.00%" {
+		t.Fatalf("fmtSignedPct wrong")
+	}
+}
+
+func TestSeriesChange(t *testing.T) {
+	s := &Series{Symbol: "X"}
+	if _, _, ok := s.change(); ok {
+		t.Fatalf("empty series has no change")
+	}
+	s.add(Point{Time: 0, Price: 100 * Micro})
+	s.add(Point{Time: 3600, Price: 110 * Micro})
+	if ppm, span, ok := s.change(); !ok || ppm != 100_000 || span != 3600 {
+		t.Fatalf("short history: %d %d %v", ppm, span, ok)
+	}
+	s.add(Point{Time: 90_000, Price: 120 * Micro}) // 25 h after the first point
+	if ppm, span, ok := s.change(); !ok || ppm != 90_909 || span != 86_400 {
+		t.Fatalf("24h reference: %d %d %v", ppm, span, ok)
+	}
+}
+
+func TestSparkAndNegativeZero(t *testing.T) {
+	pts := []Point{{Price: 1}, {Price: 2}, {Price: 3}, {Price: 4}, {Price: 5}, {Price: 6}, {Price: 7}, {Price: 8}}
+	if got := spark(pts, 8); got != "▁▂▃▄▅▆▇█" {
+		t.Fatalf("spark %q", got)
+	}
+	if got := spark(pts, 2); got != "▁█" {
+		t.Fatalf("spark window %q", got)
+	}
+	if got := spark([]Point{{Price: 5}, {Price: 5}}, 5); got != "▄▄" {
+		t.Fatalf("flat spark %q", got)
+	}
+	if spark(nil, 5) != "" {
+		t.Fatalf("empty spark")
+	}
+	if fmtPct(-40) != "0.00%" || fmtSignedPct(-99) != "0.00%" || fmtPct(-100) != "-0.01%" {
+		t.Fatalf("negative zero: %q %q %q", fmtPct(-40), fmtSignedPct(-99), fmtPct(-100))
 	}
 }

@@ -1,4 +1,3 @@
-docs/DEPLOYED_PATH.txt
 *.mnemonic
 *.password
 __pycache__/

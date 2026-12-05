@@ -12,7 +12,7 @@ export PATH="$PATH:$HOME/.gno/bin"
 KEY=${KEY:?set KEY=<gnokey key name>}
 CHAIN=${CHAIN:-onyx-1}
 REMOTE=${REMOTE:-https://rpc.onyx.testnets.gno.land:443}
-NAME=${NAME:-paperdesk}
+NAME=${NAME:-paperdesk/v2}
 PASSFILE=${PASSFILE:-}
 GNOWEB=${GNOWEB:-https://onyx.testnets.gno.land}
 PWARGS=(); [ -n "$PASSFILE" ] && PWARGS=(-insecure-password-stdin)
@@ -35,7 +35,7 @@ sed -i "s|const base = \"/r/paperdesk\"|const base = \"/r/$ADDR/$NAME\"|" "$OUT/
 
 echo "deploying $PKG to $CHAIN"
 pw | timeout 120 gnokey maketx addpkg -pkgpath "$PKG" -pkgdir "$OUT" \
-  -gas-fee 5000000ugnot -gas-wanted 50000000 -max-deposit 20000000ugnot \
+  -gas-fee 100000ugnot -gas-wanted 50000000 -max-deposit 20000000ugnot \
   -broadcast -chainid "$CHAIN" -remote "$REMOTE" "${PWARGS[@]}" "$KEY"
 echo "$PKG" > "$ROOT/docs/DEPLOYED_PATH.txt"
 # Onyx/mainnet run code_submission_policy=inert: a new package is parked until an

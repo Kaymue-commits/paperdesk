@@ -66,44 +66,86 @@ func renderHome() string {
 	b.WriteString("Join, take long/short positions at public prices, and leave a note on every trade. ")
 	b.WriteString("Nothing here moves real money. [How it works](" + base + ":rules)\n\n")
 
-	b.WriteString("## Prices\n\n| Symbol | Last | Updated (UTC) | Source |\n|---|---|---|---|\n")
+	nPlayers, nOpen, nClosed := totals()
+	b.WriteString("**" + itoa(int64(nPlayers)) + "** players · **" + itoa(int64(nOpen)) + "** open positions · **" +
+		itoa(int64(nClosed)) + "** closed trades\n\n")
+
+	b.WriteString("## Play in three calls\n\n")
+	b.WriteString("1. [`Join`](" + base + "$help&func=Join) — pick a handle, receive $100,000 paper cash\n")
+	b.WriteString("2. [`Open`](" + base + "$help&func=Open) — go long or short BTC, ETH or SOL, with a public note on why\n")
+	b.WriteString("3. [`Close`](" + base + "$help&func=Close) — bank the result and climb the leaderboard\n\n")
+	b.WriteString("_You need a Gno wallet (for example [Adena](https://adena.app)) and free testnet GNOT from the [faucet](https://faucet.gno.land)._\n\n")
+
+	now := time.Now().Unix()
+	b.WriteString("## Prices\n\n| Symbol | Last | Change | Trend | Updated (UTC) | Age | Source |\n|---|---|---|---|---|---|---|\n")
 	n := 0
 	series.Iterate("", "", func(sym string, v interface{}) bool {
 		n++
 		s := v.(*Series)
 		if last, ok := s.last(); ok {
-			b.WriteString("| [" + sym + "](" + base + ":s/" + sym + ") | " + fmtPrice(last.Price) + " | " +
-				time.Unix(last.Time, 0).UTC().Format("2006-01-02 15:04") + " | " + sanitize.InlineText(last.Source) + " |\n")
+			chg := "—"
+			if ppm, span, ok := s.change(); ok {
+				chg = fmtSignedPct(ppm) + " / " + fmtAge(span)
+			}
+			age := fmtAge(now - last.Time)
+			if now-last.Time > maxStale {
+				age += " **STALE**"
+			}
+			b.WriteString("| [" + sym + "](" + base + ":s/" + sym + ") | " + fmtPrice(last.Price) + " | " + chg + " | " + spark(s.Points, 24) + " | " +
+				time.Unix(last.Time, 0).UTC().Format("2006-01-02 15:04") + " | " + age + " | " + sanitize.InlineText(last.Source) + " |\n")
 		} else {
-			b.WriteString("| " + sym + " | — | — | — |\n")
+			b.WriteString("| " + sym + " | — | — | — | — | — | — |\n")
 		}
 		return false
 	})
 	if n == 0 {
-		b.WriteString("| _no symbols listed yet_ | | | |\n")
+		b.WriteString("| _no symbols listed yet_ | | | | | | |\n")
 	}
 
 	rows := leaderboard()
 	b.WriteString("\n## Leaderboard\n\n")
 	if len(rows) == 0 {
 		b.WriteString("_No players yet. Call `Join` to be the first._\n")
-		return b.String()
-	}
-	b.WriteString("| # | Player | Equity | Return | Closed trades | Win rate |\n|---|---|---|---|---|---|\n")
-	for i, r := range rows {
-		if i == 20 {
-			break
+	} else {
+		b.WriteString("| # | Player | Equity | Return | Open | Closed | Win rate |\n|---|---|---|---|---|---|---|\n")
+		for i, r := range rows {
+			if i == 20 {
+				break
+			}
+			wr := "—"
+			if r.acc.Trades > 0 {
+				wr = fmtPct(int64(r.acc.Wins) * 1_000_000 / int64(r.acc.Trades))
+			}
+			b.WriteString("| " + itoa(int64(i+1)) + " | [" + r.acc.Handle + "](" + base + ":u/" + r.acc.Handle + ") | " +
+				fmtUSD(r.equity) + " | " + fmtSignedPct(retPPM(r.equity)) + " | " + itoa(int64(len(r.acc.Open))) + " | " +
+				itoa(int64(r.acc.Trades)) + " | " + wr + " |\n")
 		}
-		ret := (r.equity - StartCash) * 1_000_000 / StartCash
-		wr := "—"
-		if r.acc.Trades > 0 {
-			wr = fmtPct(int64(r.acc.Wins) * 1_000_000 / int64(r.acc.Trades))
-		}
-		b.WriteString("| " + itoa(int64(i+1)) + " | [" + r.acc.Handle + "](" + base + ":u/" + r.acc.Handle + ") | " +
-			fmtUSD(r.equity) + " | " + fmtPct(ret) + " | " + itoa(int64(r.acc.Trades)) + " | " + wr + " |\n")
 	}
-	b.WriteString("\n" + itoa(int64(len(rows))) + " player(s) in total.\n")
+
+	b.WriteString("\n## Recent activity\n\n")
+	if len(feed) == 0 {
+		b.WriteString("_nothing yet_\n")
+	}
+	for i := len(feed) - 1; i >= 0; i-- {
+		e := feed[i]
+		b.WriteString("- `" + time.Unix(e.Time, 0).UTC().Format("01-02 15:04") + "` " + e.Text + "\n")
+	}
 	return b.String()
+}
+
+// retPPM is the return of an equity figure versus the starting cash.
+func retPPM(eq int64) int64 { return (eq - StartCash) * 1_000_000 / StartCash }
+
+// totals counts players, open positions and closed trades.
+func totals() (players_, open, closed int) {
+	players.Iterate("", "", func(_ string, v interface{}) bool {
+		a := v.(*Account)
+		players_++
+		open += len(a.Open)
+		closed += a.Trades
+		return false
+	})
+	return
 }
 
 func renderPlayer(handle string) string {
@@ -117,7 +159,9 @@ func renderPlayer(handle string) string {
 	var b strings.Builder
 	b.WriteString("# " + a.Handle + "\n\n")
 	b.WriteString("Address: " + sanitize.InlineCode(a.Addr.String()) + "\n\n")
-	b.WriteString("- Equity: **" + fmtUSD(eq) + "** (" + fmtPct((eq-StartCash)*1_000_000/StartCash) + ")\n")
+	rank, total := rankOf(a)
+	b.WriteString("- Rank: **#" + itoa(int64(rank)) + "** of " + itoa(int64(total)) + "\n")
+	b.WriteString("- Equity: **" + fmtUSD(eq) + "** (" + fmtSignedPct(retPPM(eq)) + ")\n")
 	b.WriteString("- Cash: " + fmtUSD(a.Cash) + "\n")
 	b.WriteString("- Realised P&L net of fees: " + fmtUSD(a.Realized) + "\n")
 	b.WriteString("- Closed trades: " + itoa(int64(a.Trades)) + ", wins: " + itoa(int64(a.Wins)) + "\n\n")
@@ -126,7 +170,7 @@ func renderPlayer(handle string) string {
 	if len(a.Open) == 0 {
 		b.WriteString("_none_\n")
 	} else {
-		b.WriteString("| ID | Symbol | Side | Notional | Entry | Mark | Unrealised | Note |\n|---|---|---|---|---|---|---|---|\n")
+		b.WriteString("| # | Position | Size | Entry | Mark | P&L | Note |\n|---|---|---|---|---|---|---|\n")
 		for _, p := range a.Open {
 			mark := p.Entry
 			if v, ok := tget(&series, p.Symbol); ok {
@@ -134,7 +178,7 @@ func renderPlayer(handle string) string {
 					mark = last.Price
 				}
 			}
-			b.WriteString("| " + itoa(int64(p.ID)) + " | " + p.Symbol + " | " + sideName(p.Side) + " | " + fmtUSD(p.Notional) +
+			b.WriteString("| " + itoa(int64(p.ID)) + " | " + sideName(p.Side) + " " + p.Symbol + " | " + fmtUSD(p.Notional) +
 				" | " + fmtPrice(p.Entry) + " | " + fmtPrice(mark) + " | " + fmtUSD(pnl(p.Side, p.Notional, p.Entry, mark)) +
 				" | " + sanitize.InlineText(p.Note) + " |\n")
 		}
@@ -143,15 +187,26 @@ func renderPlayer(handle string) string {
 	if len(a.Closed) == 0 {
 		b.WriteString("_none yet_\n")
 	} else {
-		b.WriteString("| ID | Symbol | Side | Notional | Entry | Exit | P&L (before fees) | Note |\n|---|---|---|---|---|---|---|---|\n")
+		b.WriteString("| # | Position | Size | Entry | Exit | P&L (before fees) | Note |\n|---|---|---|---|---|---|---|\n")
 		for i := len(a.Closed) - 1; i >= 0; i-- {
 			t := a.Closed[i]
-			b.WriteString("| " + itoa(int64(t.ID)) + " | " + t.Symbol + " | " + sideName(t.Side) + " | " + fmtUSD(t.Notional) +
+			b.WriteString("| " + itoa(int64(t.ID)) + " | " + sideName(t.Side) + " " + t.Symbol + " | " + fmtUSD(t.Notional) +
 				" | " + fmtPrice(t.Entry) + " | " + fmtPrice(t.Exit) + " | " + fmtUSD(t.Pnl) + " | " + sanitize.InlineText(t.Note) + " |\n")
 		}
 	}
 	b.WriteString("\n[Home](" + base + ")\n")
 	return b.String()
+}
+
+// rankOf returns the 1-based leaderboard rank of a and the player count.
+func rankOf(a *Account) (int, int) {
+	rows := leaderboard()
+	for i, r := range rows {
+		if r.acc == a {
+			return i + 1, len(rows)
+		}
+	}
+	return 0, len(rows)
 }
 
 func renderSymbol(sym string) string {
@@ -162,11 +217,18 @@ func renderSymbol(sym string) string {
 	s := v.(*Series)
 	var b strings.Builder
 	b.WriteString("# " + sym + "\n\n")
+	if last, ok := s.last(); ok {
+		line := "Latest **" + fmtPrice(last.Price) + "**"
+		if ppm, span, ok := s.change(); ok {
+			line += " (" + fmtSignedPct(ppm) + " over " + fmtAge(span) + ")"
+		}
+		b.WriteString(line + ", posted " + fmtAge(time.Now().Unix()-last.Time) + " ago by feeder " + sanitize.InlineCode(last.Feeder.String()) + "\n\n")
+	}
 	if len(s.Points) == 0 {
 		b.WriteString("_no prices posted yet_\n\n[Home](" + base + ")\n")
 		return b.String()
 	}
-	b.WriteString("```\n" + chart(s.Points, 12) + "```\n\n")
+	b.WriteString("```\n" + chart(tail(s.Points, 60), 10) + "```\n\n")
 	b.WriteString("| Time (UTC) | Price | Source |\n|---|---|---|\n")
 	for i := len(s.Points) - 1; i >= 0 && i >= len(s.Points)-30; i-- {
 		p := s.Points[i]
@@ -175,6 +237,14 @@ func renderSymbol(sym string) string {
 	}
 	b.WriteString("\n[Home](" + base + ")\n")
 	return b.String()
+}
+
+// tail returns the newest n points.
+func tail(pts []Point, n int) []Point {
+	if len(pts) > n {
+		return pts[len(pts)-n:]
+	}
+	return pts
 }
 
 // chart draws the series as a text chart, one column per point, rows tall.
@@ -216,7 +286,7 @@ func renderRules() string {
 1. **Join** with a handle (3-16 chars, a-z 0-9 _). You get $100,000 paper cash.
 2. **Open** a long or short on a listed symbol, $1 to $1,000,000 notional, at the latest posted price. The notional is held as collateral (no leverage) and a 0.05% fee is charged on each side. Up to 10 open positions. Every trade has a public note (max 140 chars).
 3. **Close** a position at the latest posted price. A position can never lose more than its collateral.
-4. **Prices** are posted by whitelisted feeders from public market data. A price older than the staleness limit (default 48 h) cannot be traded against, and a single update that moves more than 50% is rejected.
+4. **Prices** are posted by whitelisted feeders from public market data. A price older than the staleness limit (default 12 h) cannot be traded against, and a single update that moves more than 50% within 24 h of the previous one is rejected.
 5. **Equity** = cash + collateral + unrealised P&L at the latest price. The leaderboard ranks by equity.
 
 All arithmetic is integer fixed-point (micro-USD). This is a game: no real money, no investment advice.

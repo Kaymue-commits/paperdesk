@@ -11,10 +11,10 @@ PKG=${PKG:-$(cat "$ROOT/docs/DEPLOYED_PATH.txt")}
 PWARGS=(); [ -n "$PASSFILE" ] && PWARGS=(-insecure-password-stdin)
 pw() { if [ -n "$PASSFILE" ]; then cat "$PASSFILE"; else cat /dev/tty; fi; }
 call() { local fn=$1; shift
-  pw | timeout 120 gnokey maketx call -pkgpath "$PKG" -func "$fn" "$@" -gas-fee 1000000ugnot -gas-wanted 50000000 \
+  pw | timeout 120 gnokey maketx call -pkgpath "$PKG" -func "$fn" "$@" -gas-fee 40000ugnot -gas-wanted 30000000 \
     -broadcast -chainid "$CHAIN" -remote "$REMOTE" "${PWARGS[@]}" "$KEY"; }
 for s in BTC ETH SOL; do echo "== ListSymbol $s"; call ListSymbol -args "$s"; done
 echo "== feeder"; KEY=$KEY PASSFILE=$PASSFILE PKG=$PKG CHAIN=$CHAIN REMOTE=$REMOTE python3 "$ROOT/scripts/feeder.py" --send
-echo "== query"; timeout 30 gnokey query vm/qrender --data "$PKG:" -remote "$REMOTE" | head -40
+echo "== query"; timeout 30 gnokey query vm/qrender --data "$PKG:" -remote "$REMOTE" | head -60
 timeout 30 gnokey query vm/qeval --data "$PKG.LatestPrice(\"BTC\")" -remote "$REMOTE"
 URL="$GNOWEB/r/${PKG#gno.land/r/}"; echo "== gnoweb $URL"; curl -s -o /dev/null -m 20 -w "HTTP %{http_code}\n" "$URL"

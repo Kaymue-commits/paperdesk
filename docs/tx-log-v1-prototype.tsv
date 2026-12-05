@@ -1,0 +1,16 @@
+2026-12-06 07:44:16 CST	onyx-1	jin-testnet	ListSymbol BTC	1653641	1Gia0OZqzrq8M8kIx+Xdz9xkpb5O/aHN/I5dBbmfdwc=	237100ugnot	ok
+2026-12-06 07:44:19 CST	onyx-1	jin-testnet	ListSymbol ETH	1653642	SI3cevxk0S0bLY2atXykmnpZ2Q91sv3v5t8nRcgiOGw=	333100ugnot	ok
+2026-12-06 07:44:22 CST	onyx-1	jin-testnet	ListSymbol SOL	1653643	1rO0xu8yKX2fFILLEDjJZJwlZaQ5hLprAzsIrVXVyuo=	333100ugnot	ok
+2026-12-06 07:44:26 CST	onyx-1	jin-testnet	PostPrices BTC:42825000000,ETH:1321390000,SOL:56220000	1653644	TbSsQ0vYdtsGbvMARlStG3F5Py9gLp9ib45L1GP/bkc=	334100ugnot	ok
+2026-12-06 07:44:45 CST	onyx-1	desk_trend	Join demo_trend	1653649	IFSn0NYumbHRXtDTCQiYJds4eU6fsw5hqhWzIqsEGFo=	480600ugnot	ok
+2026-12-06 07:44:48 CST	onyx-1	desk_fade	Join demo_fade	1653650	t/PlX459FO72DWIoI9l+01p/WIvqjntvcC2Jz16LzME=	647700ugnot	ok
+2026-12-06 07:44:52 CST	onyx-1	desk_hodl	Join demo_hodl	1653651	IF2eYja3I/gsUKxFRMJCmmta6+XbD3HZ21PdG1N7QpQ=	648100ugnot	ok
+2026-12-06 07:44:55 CST	onyx-1	desk_trend	Open BTC long 20000 momentum: BTC holding above the 24h mean, riding it	1653652	klwlKE/G8ApqGd7hqvVdvMjgl1we7WVtOo2bP/74AVI=	248300ugnot	ok
+2026-12-06 07:44:59 CST	onyx-1	desk_trend	Open SOL long 8000 SOL beta play on the BTC bounce	1653653	xZqAhQJNqyHxyJstheFr/ll7fklwldaEiRNXNxFGYNU=	212700ugnot	ok
+2026-12-06 07:45:02 CST	onyx-1	desk_fade	Open ETH short 15000 fading the ETH bounce into resistance	1653654	jL5phemGuklLVNwss8UGuqQ3SZxbzOjzUk5v6CTJ4cc=	246200ugnot	ok
+2026-12-06 07:45:07 CST	onyx-1	desk_fade	Open BTC short 10000 hedge against my own trend friend	1653655	oOVrlbzxcMUjmMI5W1Z5XCHwsBWOM5E3TiPWSK8jqJ4=	213400ugnot	ok
+2026-12-06 07:45:12 CST	onyx-1	desk_hodl	Open BTC long 50000 buy and hold, no stops, no opinions	1653656	ldXUccb44tToaG1JUudWcv3odGIqkkuicptdsLWVs1k=	249000ugnot	ok
+2026-12-06 07:45:28 CST	onyx-1	jin-testnet	send 6 GNOT to desk_trend	(see explorer)	RpbnhDWGXgyEqzxzhVxMvCLJkUI6DSs4IcFE+N/VTZw=		ok
+2026-12-06 07:45:28 CST	onyx-1	jin-testnet	send 6 GNOT to desk_fade	(see explorer)	7geKMz2n1Mse8aFwVEg5ycqmI9YKjPWLZLIkrg5nh3w=		ok
+2026-12-06 07:45:28 CST	onyx-1	jin-testnet	send 6 GNOT to desk_hodl	(see explorer)	dv9NHNBVNUdmI+79JlmibdHaWw+xVJy0I2Kh5LiKVUU=		ok
+2026-12-06 07:45:32 CST	onyx-1	jin-testnet	PostPrices BTC:42838000000,ETH:1322140000,SOL:56250000	1653662	bHY3y2rhVqp045nmPie1dapWrhqWng+qktZbrkA9YGg=	238300ugnot	ok

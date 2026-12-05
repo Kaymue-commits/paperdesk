@@ -16,6 +16,13 @@ const (
 	// MaxJumpPPM rejects a single price update that moves more than 50%
 	// from the previous point (fat-finger guard for feeders).
 	MaxJumpPPM int64 = 500_000
+	// JumpWindow is how long the jump guard stays armed after a price. If
+	// feeders were down for longer than this, the market may really have
+	// moved a lot, so the next price is accepted and the guard re-arms.
+	JumpWindow int64 = 24 * 3600
+	// DefaultMaxStale is how old (seconds) the latest price may be before
+	// trading against it is refused.
+	DefaultMaxStale int64 = 12 * 3600
 )
 
 const (

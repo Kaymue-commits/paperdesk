@@ -19,7 +19,8 @@ var (
 func reset() {
 	admin = owner
 	paused = false
-	maxStale = 48 * 3600
+	maxStale = DefaultMaxStale
+	feed = nil
 	feeders = avl.Tree{}
 	series = avl.Tree{}
 	players = avl.Tree{}
@@ -180,7 +181,7 @@ func TestRender(cur realm, t *testing.T) {
 	PostPrice(cross(cur), "BTC", 105_000*Micro, "coingecko:bitcoin")
 
 	home := Render("")
-	if !strings.Contains(home, "[BTC]") || !strings.Contains(home, "$105000.00") {
+	if !strings.Contains(home, "[BTC]") || !strings.Contains(home, "$105,000.00") {
 		t.Fatalf("home missing price:\n%s", home)
 	}
 	// alice (long, up) must rank above bob (short, down)
@@ -199,4 +200,146 @@ func TestRender(cur realm, t *testing.T) {
 			t.Fatalf("empty render for %q", p)
 		}
 	}
+}
+
+// skip moves chain time forward by about secs seconds (5 s per block) and
+// restores the caller identity, which SkipHeights resets.
+func skip(secs int64, as address) {
+	testing.SkipHeights(secs / 5)
+	testing.SetRealm(testing.NewUserRealm(as))
+}
+
+func TestStaleBlocksTradingUntilFreshPrice(cur realm, t *testing.T) {
+	setup(cur, t)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Join(cross(cur), "alice")
+	id := Open(cross(cur), "BTC", "long", 100, "")
+	skip(maxStale+60, alice)
+	mustPanic(t, "open on stale price", func() { Open(cross(cur), "BTC", "long", 100, "") })
+	mustPanic(t, "close on stale price", func() { Close(cross(cur), id) })
+	if !strings.Contains(Render(""), "STALE") {
+		t.Fatalf("home should flag the stale price")
+	}
+	testing.SetRealm(testing.NewUserRealm(feeder))
+	PostPrice(cross(cur), "BTC", 101_000*Micro, "test")
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Close(cross(cur), id) // fresh again
+}
+
+func TestJumpGuardRearmsAfterOutage(cur realm, t *testing.T) {
+	setup(cur, t)
+	testing.SetRealm(testing.NewUserRealm(feeder))
+	mustPanic(t, "jump inside window", func() { PostPrice(cross(cur), "BTC", 200_000*Micro, "x") })
+	skip(JumpWindow+60, feeder)
+	PostPrice(cross(cur), "BTC", 200_000*Micro, "after outage") // accepted: feeders were down > 24 h
+	mustPanic(t, "guard armed again", func() { PostPrice(cross(cur), "BTC", 400_001*Micro, "x") })
+}
+
+func TestActivityFeedAndTotals(cur realm, t *testing.T) {
+	setup(cur, t)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Join(cross(cur), "alice")
+	id := Open(cross(cur), "BTC", "long", 500, "n")
+	Close(cross(cur), id)
+	if len(feed) != 3 {
+		t.Fatalf("feed len %d", len(feed))
+	}
+	if p, o, c := totals(); p != 1 || o != 0 || c != 1 {
+		t.Fatalf("totals %d %d %d", p, o, c)
+	}
+	home := Render("")
+	for _, want := range []string{"alice joined the desk", "alice opened long BTC $500.00", "alice closed long BTC", "$help&func=Join"} {
+		if !strings.Contains(home, want) {
+			t.Fatalf("home missing %q:\n%s", want, home)
+		}
+	}
+	for i := 0; i < MaxFeed+10; i++ {
+		logEvent("x")
+	}
+	if len(feed) != MaxFeed {
+		t.Fatalf("feed not capped: %d", len(feed))
+	}
+}
+
+func TestEquityWithSeveralPositions(cur realm, t *testing.T) {
+	setup(cur, t)
+	testing.SetRealm(testing.NewUserRealm(owner))
+	ListSymbol(cross(cur), "ETH")
+	testing.SetRealm(testing.NewUserRealm(feeder))
+	PostPrice(cross(cur), "ETH", 2_000*Micro, "test")
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Join(cross(cur), "alice")
+	Open(cross(cur), "BTC", "long", 10_000, "") // +10% -> +1,000
+	Open(cross(cur), "ETH", "short", 4_000, "") // ETH -5% -> +200
+	Open(cross(cur), "BTC", "short", 2_000, "") // BTC +10% -> -200
+	testing.SetRealm(testing.NewUserRealm(feeder))
+	PostPrice(cross(cur), "BTC", 110_000*Micro, "test")
+	PostPrice(cross(cur), "ETH", 1_900*Micro, "test")
+	fees := fee(10_000*Micro) + fee(4_000*Micro) + fee(2_000*Micro)
+	want := StartCash + 1_000*Micro + 200*Micro - 200*Micro - fees
+	if got := Equity(alice); got != want {
+		t.Fatalf("equity %d want %d", got, want)
+	}
+	if rank, total := rankOf(mustAccount(alice)); rank != 1 || total != 1 {
+		t.Fatalf("rank %d/%d", rank, total)
+	}
+	if !strings.Contains(Render("u/alice"), "Rank: **#1** of 1") {
+		t.Fatalf("player page missing rank")
+	}
+}
+
+func TestAdminConfigAndPause(cur realm, t *testing.T) {
+	setup(cur, t)
+	testing.SetRealm(testing.NewUserRealm(owner))
+	mustPanic(t, "stale too small", func() { SetMaxStaleSeconds(cross(cur), 59) })
+	mustPanic(t, "stale too large", func() { SetMaxStaleSeconds(cross(cur), 31*24*3600) })
+	SetMaxStaleSeconds(cross(cur), 3600)
+	if maxStale != 3600 {
+		t.Fatalf("maxStale not set")
+	}
+	mustPanic(t, "bad feeder address", func() { AddFeeder(cross(cur), address("nope")) })
+	RemoveFeeder(cross(cur), feeder)
+	testing.SetRealm(testing.NewUserRealm(feeder))
+	mustPanic(t, "removed feeder", func() { PostPrice(cross(cur), "BTC", 101_000*Micro, "x") })
+	testing.SetRealm(testing.NewUserRealm(owner))
+	PostPrice(cross(cur), "BTC", 101_000*Micro, "admin may post")
+	SetPaused(cross(cur), true)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	mustPanic(t, "join while paused", func() { Join(cross(cur), "alice") })
+	if Admin() != owner {
+		t.Fatalf("Admin() wrong")
+	}
+}
+
+func TestReadOnlyHelpersForUnknowns(t *testing.T) {
+	reset()
+	if p, ts := LatestPrice("NOPE"); p != 0 || ts != 0 {
+		t.Fatalf("unknown symbol should give zeros")
+	}
+	if Equity(alice) != 0 {
+		t.Fatalf("unknown player equity should be 0")
+	}
+}
+
+func TestPostPricesBatch(cur realm, t *testing.T) {
+	setup(cur, t)
+	testing.SetRealm(testing.NewUserRealm(owner))
+	ListSymbol(cross(cur), "ETH")
+	testing.SetRealm(testing.NewUserRealm(feeder))
+	PostPrices(cross(cur), "BTC:101000000000,ETH:2000000000", "batch")
+	if p, _ := LatestPrice("BTC"); p != 101_000*Micro {
+		t.Fatalf("BTC %d", p)
+	}
+	if p, _ := LatestPrice("ETH"); p != 2_000*Micro {
+		t.Fatalf("ETH %d", p)
+	}
+	// an invalid pair aborts the whole transaction on-chain
+	mustPanic(t, "unlisted symbol in batch", func() { PostPrices(cross(cur), "BTC:102000000000,NOPE:1", "x") })
+	mustPanic(t, "empty price", func() { PostPrices(cross(cur), "BTC:", "x") })
+	mustPanic(t, "no colon", func() { PostPrices(cross(cur), "BTC", "x") })
+	mustPanic(t, "non digit", func() { PostPrices(cross(cur), "BTC:1e9", "x") })
+	mustPanic(t, "negative", func() { PostPrices(cross(cur), "BTC:-5", "x") })
+	mustPanic(t, "overlong number", func() { PostPrices(cross(cur), "BTC:99999999999999999999999", "x") })
+	testing.SetRealm(testing.NewUserRealm(alice))
+	mustPanic(t, "non-feeder batch", func() { PostPrices(cross(cur), "BTC:101000000000", "x") })
 }

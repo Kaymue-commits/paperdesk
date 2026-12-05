@@ -1,0 +1,15 @@
+2026-12-06 07:47:27 CST	onyx-1	jin-testnet	addpkg paperdesk/v2	1653681	h+s+HhhNWRb/npO8hzucq5R9AOTWL1pyicxB2LuMUn0=		ok
+2026-12-06 07:47:28 CST	onyx-1	jin-testnet	ListSymbol BTC	1653694	KDMyMpGjPUwD7I6dn9XpYxfkPFz3InI2GsY4Ocd1DxI=	237100ugnot	ok
+2026-12-06 07:47:32 CST	onyx-1	jin-testnet	ListSymbol ETH	1653695	jrLj9c/HhzBHvEnBPQgZfZITjCqUL/NJ9M924/Sxkf8=	333100ugnot	ok
+2026-12-06 07:47:35 CST	onyx-1	jin-testnet	ListSymbol SOL	1653696	b5CasDohLoEewEeR6nScxF6cQBpmB2XQOq2F5fVMJ5Q=	333100ugnot	ok
+2026-12-06 07:47:39 CST	onyx-1	jin-testnet	PostPrices BTC:42816000000,ETH:1322380000,SOL:56280000	1653697	u/8nHtWvmEgit9VHUqtEYBoSyu4UKtdFdqYB4BZEvdE=	334100ugnot	ok
+2026-12-06 07:48:40 CST	onyx-1	jin-testnet	PostPrices BTC:42885000000,ETH:1322800000,SOL:56290000	1653710	F95ryqHbJYtYy5D14HYVmnF9/qZae38oUA16a8VSMrw=	235900ugnot	ok
+2026-12-06 07:48:44 CST	onyx-1	desk_trend	Join demo_trend	1653711	W/FpLhJUadsHi8lLU7CPHPGb+gqr71LkNGVMsYOMStc=	481900ugnot	ok
+2026-12-06 07:48:48 CST	onyx-1	desk_fade	Join demo_fade	1653712	j02ddDAsN5i9/0ubiHMp6B/nG5QYIfd7+1IemeceOCA=	647700ugnot	ok
+2026-12-06 07:48:51 CST	onyx-1	desk_hodl	Join demo_hodl	1653713	0kKwv9fIormW0g8fjYNpV4p4gwn1AssuzpWKRkeEfz4=	648300ugnot	ok
+2026-12-06 07:48:54 CST	onyx-1	desk_trend	Open BTC long 20000 momentum: BTC holding above the 24h mean, riding it	1653714	tERN3aEQRDCdjcVjhSFGVUJUILf3YMOwChAAzd6Zq0w=	248300ugnot	ok
+2026-12-06 07:48:58 CST	onyx-1	desk_trend	Open SOL long 8000 SOL beta play on the BTC bounce	1653715	+dMlRq7dvvQAktuY+zQCY/OwYTnqj106oKAIx3lWxRU=	212700ugnot	ok
+2026-12-06 07:49:01 CST	onyx-1	desk_fade	Open ETH short 15000 fading the ETH bounce into resistance	1653716	HXxRwqTDrC72HEKdiqSIpxIsxKgdEdcaCtmwEA8xnfU=	246100ugnot	ok
+2026-12-06 07:49:05 CST	onyx-1	desk_fade	Open BTC short 10000 hedge against my own trend friend	1653717	yDToDOKfVzXPPjhauumIwcd2AqypR/PAew22xeN6kyY=	213400ugnot	ok
+2026-12-06 07:49:08 CST	onyx-1	desk_hodl	Open BTC long 50000 buy and hold, no stops, no opinions	1653718	zTYBDpZLegxpJtfPf3Eww/hPVFUmb9U+yykRXFls49M=	249000ugnot	ok
+2026-12-06 07:49:11 CST	onyx-1	jin-testnet	PostPrices BTC:42938000000,ETH:1325110000,SOL:56370000	1653719	evcqyE2w6sQvEe/qWfnH6MlLAItaT7B1nXphchZwCNE=	237400ugnot	ok

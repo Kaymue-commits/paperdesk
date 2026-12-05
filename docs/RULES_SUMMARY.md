@@ -44,3 +44,19 @@ Entry and submission are free. Deploying to the testnet uses **test** ugnot from
 ## Compliance notes for Jin
 - KYC must use Jin's real identity; nothing here should be filled in falsely, and no VPN/proxy is used to reach any site.
 - Prize is GNOT (or USDC). Converting it into RMB is a separate step with bank-freeze risk; do not use private/OTC exchange. Decide that only after winning.
+
+## Requirement checklist against the repo (updated 2026-12-06 08:00 Beijing time)
+| # | Requirement (official page) | Status | Evidence |
+|---|---|---|---|
+| 1 | Live deployment on the Gno.land testnet, with the deployment link | done, auto-fed | `onyx-1`, realm `.../paperdesk/v2`, link in README and docs/TESTNET.md; hourly price feed until 12-22 |
+| 2 | Public code repository | done | https://github.com/Kaymue-commits/paperdesk (public) |
+| 3 | A genuine Gno component (realm or package) | done | `realm/` (crossing functions, avl state, Render, events) |
+| 4 | README that explains what it does and how to use it | done | README: what, why, pages, diagram, API, run, limits |
+| 5 | Demo video showing the project working | file built, needs upload | /workspace/quant-bounty/video/paperdesk-demo.mp4 (see docs/DEMO.md); Jin uploads and pastes the link |
+| 6 | Short description | done | docs/SUBMISSION_DRAFT.md |
+| 7 | Project name without "Gno" prefix / official-sounding branding | ok | "PaperDesk" |
+| 8 | Original work, open-source licences credited | ok | only Gno stdlib packages and the CoinGecko public API are used |
+| 9 | Not mock-up/slides; deployed and working at submit time | ok | feeder keeps prices fresh (12 h staleness limit) |
+| 10 | Submit on DoraHacks before 2026-12-18 09:00 Beijing time | **pending, Jin** | https://dorahacks.io/hackathon/gnome-tavern/detail |
+
+Judging weights and what we did for each: technical quality 40% (23 tests incl. a property test, overflow analysis, guards), user appeal 20% (quick-start with `$help` forms, sparkline, activity feed, no-"-0.00%" polish), creativity 20% (public pre-trade notes as a verifiable journal, chain as front end), docs and demo 20% (README with architecture diagram, TESTNET.md evidence, captioned video).

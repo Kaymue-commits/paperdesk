@@ -21,7 +21,7 @@ import (
 var (
 	admin    address
 	paused   bool
-	maxStale int64 = 48 * 3600 // a price older than this cannot be traded against
+	maxStale = DefaultMaxStale // a price older than this (seconds) cannot be traded against
 
 	feeders avl.Tree // address string -> bool
 	series  avl.Tree // symbol -> *Series
@@ -29,6 +29,7 @@ var (
 	handles avl.Tree // handle -> address string
 
 	nextPosID = 1
+	feed      []Event // newest last, at most MaxFeed entries
 )
 
 func init(cur realm) {
@@ -105,6 +106,45 @@ func Admin() address { return admin }
 // whitelisted feeders (or the admin) may call it. The timestamp is the
 // chain time of the transaction.
 func PostPrice(cur realm, symbol string, priceMicro int64, source string) {
+	postPrice(feederCaller(cur), symbol, priceMicro, source)
+}
+
+// PostPrices records several prices in one transaction. batch is a
+// comma-separated list of SYMBOL:priceMicroUSD pairs, for example
+// "BTC:43688000000,ETH:1339360000". It is atomic: if one entry is invalid
+// the whole call aborts and nothing is recorded.
+func PostPrices(cur realm, batch, source string) {
+	caller := feederCaller(cur)
+	pairs := strings.Split(batch, ",")
+	if len(pairs) == 0 || len(pairs) > 20 {
+		panic("batch must hold 1-20 SYMBOL:price pairs")
+	}
+	for _, pair := range pairs {
+		sym, px, ok := parsePair(pair)
+		if !ok {
+			panic("bad pair: " + pair)
+		}
+		postPrice(caller, sym, px, source)
+	}
+}
+
+// parsePair splits "SYMBOL:digits" and parses the price.
+func parsePair(pair string) (string, int64, bool) {
+	i := strings.Index(pair, ":")
+	if i < 1 || i == len(pair)-1 {
+		return "", 0, false
+	}
+	var px int64
+	for _, c := range pair[i+1:] {
+		if c < '0' || c > '9' || px > MaxPrice {
+			return "", 0, false
+		}
+		px = px*10 + int64(c-'0')
+	}
+	return pair[:i], px, true
+}
+
+func feederCaller(cur realm) address {
 	if !cur.IsCurrent() {
 		panic("invalid realm")
 	}
@@ -112,6 +152,10 @@ func PostPrice(cur realm, symbol string, priceMicro int64, source string) {
 	if caller != admin && !feeders.Has(caller.String()) {
 		panic("not a feeder")
 	}
+	return caller
+}
+
+func postPrice(caller address, symbol string, priceMicro int64, source string) {
 	s := mustSeries(symbol)
 	if priceMicro <= 0 || priceMicro > MaxPrice {
 		panic("price out of range")
@@ -119,12 +163,12 @@ func PostPrice(cur realm, symbol string, priceMicro int64, source string) {
 	if len(source) > 64 {
 		panic("source too long")
 	}
-	if last, ok := s.last(); ok {
+	now := time.Now().Unix()
+	if last, ok := s.last(); ok && now-last.Time <= JumpWindow {
 		if absPPM(priceMicro, last.Price) > MaxJumpPPM {
 			panic("price moved more than 50% in one update")
 		}
 	}
-	now := time.Now().Unix()
 	s.add(Point{Time: now, Price: priceMicro, Source: source, Feeder: caller})
 	chain.Emit("PricePosted", "symbol", symbol, "price", itoa(priceMicro), "time", itoa(now))
 }
@@ -149,6 +193,7 @@ func Join(cur realm, handle string) {
 	acc := &Account{Addr: caller, Handle: handle, Cash: StartCash, Joined: time.Now().Unix()}
 	players.Set(key, acc)
 	handles.Set(handle, key)
+	logEvent(handle + " joined the desk")
 	chain.Emit("Joined", "player", key, "handle", handle)
 }
 
@@ -195,6 +240,7 @@ func Open(cur realm, symbol, side string, notionalUSD int64, note string) int {
 		ID: id, Symbol: symbol, Side: sd, Notional: notional,
 		Entry: px, OpenedAt: time.Now().Unix(), Note: note,
 	})
+	logEvent(acc.Handle + " opened " + strings.ToLower(side) + " " + symbol + " " + fmtUSD(notional) + " @ " + fmtPrice(px))
 	chain.Emit("Opened", "player", acc.Handle, "id", itoa(int64(id)), "symbol", symbol, "side", strings.ToLower(side))
 	return id
 }
@@ -236,6 +282,7 @@ func Close(cur realm, id int) int64 {
 	if len(acc.Closed) > MaxClosed {
 		acc.Closed = acc.Closed[len(acc.Closed)-MaxClosed:]
 	}
+	logEvent(acc.Handle + " closed " + sideName(pos.Side) + " " + pos.Symbol + " @ " + fmtPrice(px) + " for " + fmtUSD(p) + " P&L")
 	chain.Emit("Closed", "player", acc.Handle, "id", itoa(int64(id)), "pnl", itoa(p))
 	return p
 }
@@ -286,6 +333,14 @@ func equity(a *Account) int64 {
 func tget(t *avl.Tree, key string) (any, bool) {
 	v := t.Get(key)
 	return v, v != nil
+}
+
+// logEvent appends a line to the public activity feed.
+func logEvent(text string) {
+	feed = append(feed, Event{Time: time.Now().Unix(), Text: text})
+	if len(feed) > MaxFeed {
+		feed = feed[len(feed)-MaxFeed:]
+	}
 }
 
 func freshPrice(s *Series) int64 {

@@ -74,3 +74,31 @@ const (
 	MaxClosed    = 50
 	MaxPositions = 10
 )
+
+// Event is one line of the public activity feed.
+type Event struct {
+	Time int64
+	Text string // built only from validated handles, symbols and numbers
+}
+
+// MaxFeed is how many recent events the feed keeps.
+const MaxFeed = 20
+
+// change returns the move of the latest price versus the newest point that
+// is at least 24 h older (or the oldest point if the history is shorter),
+// in parts-per-million, and the span in seconds that it covers.
+func (s *Series) change() (ppm int64, span int64, ok bool) {
+	n := len(s.Points)
+	if n < 2 {
+		return 0, 0, false
+	}
+	last := s.Points[n-1]
+	ref := s.Points[0]
+	for i := n - 2; i >= 0; i-- {
+		if last.Time-s.Points[i].Time >= 86400 {
+			ref = s.Points[i]
+			break
+		}
+	}
+	return returnPPM(ref.Price, last.Price), last.Time - ref.Time, true
+}
