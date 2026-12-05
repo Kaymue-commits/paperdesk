@@ -1,0 +1,106 @@
+dev address: g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5
+>> ListSymbol -args BTC
+OK!
+>> PostPrice -args BTC -args 97000000000 -args demo:local
+OK!
+>> Join -args jin
+OK!
+>> Open -args BTC -args long -args 10000 -args breakout above the 20d high
+OK!
+>> PostPrice -args BTC -args 101000000000 -args demo:local
+OK!
+---- Render()
+height: 0
+data: # PaperDesk — an on-chain paper-trading league
+
+Join, take long/short positions at public prices, and leave a note on every trade. Nothing here moves real money. [How it works](/r/paperdesk:rules)
+
+## Prices
+
+| Symbol | Last | Updated (UTC) | Source |
+|---|---|---|---|
+| [BTC](/r/paperdesk:s/BTC) | $101000.00 | 2026-12-05 19:26 | demo:local |
+
+## Leaderboard
+
+| # | Player | Equity | Return | Closed trades | Win rate |
+|---|---|---|---|---|---|
+| 1 | [jin](/r/paperdesk:u/jin) | $100,407.37 | 0.40% | 0 | — |
+
+1 player(s) in total.
+
+---- Render(u/jin)
+height: 0
+data: # jin
+
+Address: `g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5`
+
+- Equity: **$100,407.37** (0.40%)
+- Cash: $89,995.00
+- Realised P&L net of fees: -$5.00
+- Closed trades: 0, wins: 0
+
+## Open positions
+
+| ID | Symbol | Side | Notional | Entry | Mark | Unrealised | Note |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC | long | $10,000.00 | $97000.00 | $101000.00 | $412.37 | breakout above the 20d high |
+
+## Trade journal (last 50)
+
+_none yet_
+
+[Home](/r/paperdesk)
+
+>> Close -args 1
+OK!
+---- Render(u/jin)
+height: 0
+data: # jin
+
+Address: `g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5`
+
+- Equity: **$100,402.37** (0.40%)
+- Cash: $100,402.37
+- Realised P&L net of fees: $402.37
+- Closed trades: 1, wins: 1
+
+## Open positions
+
+_none_
+
+## Trade journal (last 50)
+
+| ID | Symbol | Side | Notional | Entry | Exit | P&L (before fees) | Note |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC | long | $10,000.00 | $97000.00 | $101000.00 | $412.37 | breakout above the 20d high |
+
+[Home](/r/paperdesk)
+
+---- Render(s/BTC)
+height: 0
+data: # BTC
+
+```
+ *
+ |
+ |
+ |
+ |
+ |
+ |
+ |
+ |
+ |
+ |
+*|
+low $97000.00  high $101000.00  points 2
+```
+
+| Time (UTC) | Price | Source |
+|---|---|---|
+| 2026-12-05 19:26 | $101000.00 | demo:local |
+| 2026-12-05 19:26 | $97000.00 | demo:local |
+
+[Home](/r/paperdesk)
+
