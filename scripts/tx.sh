@@ -10,7 +10,7 @@ PKG=${PKG:-$(cat "$ROOT/docs/DEPLOYED_PATH.txt")}
 CHAIN=${CHAIN:-onyx-1}; REMOTE=${REMOTE:-https://rpc.onyx.testnets.gno.land:443}
 PASSFILE=${PASSFILE:?PASSFILE}
 ARGS=(); for a in "$@"; do ARGS+=(-args "$a"); done
-OUT=$(timeout 120 gnokey maketx call -pkgpath "$PKG" -func "$FN" "${ARGS[@]}" -gas-fee 40000ugnot -gas-wanted 30000000 \
+OUT=$(timeout 120 gnokey maketx call -pkgpath "$PKG" -func "$FN" "${ARGS[@]}" -gas-fee 40000ugnot -gas-wanted 39000000 \
   -broadcast -chainid "$CHAIN" -remote "$REMOTE" -insecure-password-stdin "$KEY" < "$PASSFILE" 2>&1)
 [ -n "${RAWLOG:-}" ] && printf '$ %s\n%s\n' "gnokey maketx call -pkgpath $PKG -func $FN ${ARGS[*]} ... $KEY" "$OUT" >> "$RAWLOG"
 HASH=$(printf '%s\n' "$OUT" | sed -n 's/^TX HASH: *//p' | head -1)
