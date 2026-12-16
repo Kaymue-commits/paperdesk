@@ -194,5 +194,79 @@
 | 184 | 2026-12-15 09:53:41 CST | `desk_trend` | `Close 13` | 1867360 | `K0fa7zyGMs3YvyEuKsGybIjn2/NC4gh6en6jZuRN6GQ=` | 89100ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x2b47daef3c8632cdd8bf212e2ac1b26c88e7dbf342e2087a7a7ea366e44de864) |
 | 185 | 2026-12-15 09:53:44 CST | `desk_fade` | `Close 18` | 1867361 | `UI2ckfwLVMCwbt6jwlDz46Oq+RIJcExUEGiOQh5F0gM=` | 177100ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x508d9c91fc0b54c0b06edea3c250f3e3a3aaf91209704c5410688e421e45d203) |
 | 186 | 2026-12-15 09:53:47 CST | `desk_fade` | `Open BTC short 8000 BTC -4% on the day and under the 12-14 range, shorting the breakdown` | 1867362 | `kJ/6I65oxKA33su52O+sVFT5A3FuNj/JBFKKZhNlXCU=` | 45500ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x909ffa23ae68c4a037decbb9d8efac5454f903716e363fc904528a6613655c25) |
+| 187 | 2026-12-15 10:53:26 CST | `jin-testnet` | `PostPrices BTC:45402000000,ETH:1386450000,SOL:55460000` | 1868258 | `sAX6pJob37fz6Wq/KYJbthXgK/gZujfhXn7vibhW138=` | 239800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xb005faa49a1bdfb7f3e96abf29825bb615e02bf819ba37e15e7eef89b856d77f) |
+| 188 | 2026-12-15 11:53:28 CST | `jin-testnet` | `PostPrices BTC:45149000000,ETH:1378470000,SOL:55180000` | 1869203 | `tAp3iYZjShFgX0pqeeJSchiJZ1bZonc+wNZe9BsLQCk=` | 239800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xb40a778986634a11605f4a6a79e2527218896756d9a2773ec0d65ef41b0b4029) |
+| 189 | 2026-12-15 12:53:31 CST | `jin-testnet` | `PostPrices BTC:44604000000,ETH:1372820000,SOL:55220000` | 1870161 | `7ZH2SyKbCq9MSe/20ot/3PSwIHPcQ94ZDafv4A+mie0=` | 239800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xed91f64b229b0aaf4c49eff6d28b7fdcf4b02073dc43de190da7efe00fa689ed) |
+| 190 | 2026-12-15 13:53:33 CST | `jin-testnet` | `PostPrices BTC:44393000000,ETH:1372990000,SOL:55020000` | 1871119 | `A3LttuJTiwtv8dtaa7JxI/NrMj5F3u/VN5281fhOQlk=` | 239800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x0372edb6e2538b0b6ff1db5a6bb27123f36b323e45deefd5379dbcd5f84e4259) |
+| 191 | 2026-12-15 15:46:37 CST | `jin-testnet` | `PostPrices BTC:44326000000,ETH:1369330000,SOL:55200000` | 1872927 | `Urlw34Guvi9t4vjVf884NFXnpYcaGgZnAwm6yXZBZ2Y=` | 239800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x52b970df81aebe2f6de2f8d57fcf383455e7a5871a1a06670309bac976416766) |
+| 192 | 2026-12-15 16:47:24 CST | `jin-testnet` | `PostPrices BTC:44310000000,ETH:1363580000,SOL:55090000` | 1873912 | `zKZ1F0bBbfTvCKqDcw9jNEbImBBxqTwGFFMkiOFgpVU=` | 239800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xcca6751746c16df4ef08aa83730f633446c8981071a93c0614532488e160a555) |
+| 193 | 2026-12-15 17:47:26 CST | `jin-testnet` | `PostPrices BTC:44708000000,ETH:1369100000,SOL:55590000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 194 | 2026-12-15 17:49:06 CST | `jin-testnet` | `PostPrices BTC:44837000000,ETH:1372150000,SOL:55670000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 195 | 2026-12-15 17:50:39 CST | `jin-testnet` | `PostPrices BTC:44794000000,ETH:1371080000,SOL:55590000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 196 | 2026-12-15 17:52:48 CST | `jin-testnet` | `PostPrices BTC:44795000000,ETH:1370690000,SOL:55550000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 197 | 2026-12-15 18:54:19 CST | `jin-testnet` | `PostPrices BTC:45302000000,ETH:1383790000,SOL:55590000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 198 | 2026-12-15 18:55:50 CST | `jin-testnet` | `PostPrices BTC:45319000000,ETH:1384830000,SOL:55610000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 199 | 2026-12-15 18:57:20 CST | `jin-testnet` | `PostPrices BTC:45328000000,ETH:1385120000,SOL:55670000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 200 | 2026-12-15 18:58:51 CST | `jin-testnet` | `PostPrices BTC:45304000000,ETH:1384840000,SOL:55670000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 201 | 2026-12-15 20:00:22 CST | `jin-testnet` | `PostPrices BTC:45318000000,ETH:1385830000,SOL:55650000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 202 | 2026-12-15 20:01:53 CST | `jin-testnet` | `PostPrices BTC:45375000000,ETH:1386280000,SOL:55650000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 203 | 2026-12-15 20:03:23 CST | `jin-testnet` | `PostPrices BTC:45456000000,ETH:1389000000,SOL:55760000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 204 | 2026-12-15 20:04:54 CST | `jin-testnet` | `PostPrices BTC:45466000000,ETH:1389240000,SOL:55780000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 205 | 2026-12-15 21:06:25 CST | `jin-testnet` | `PostPrices BTC:45920000000,ETH:1402530000,SOL:56280000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 206 | 2026-12-15 21:07:56 CST | `jin-testnet` | `PostPrices BTC:45901000000,ETH:1402230000,SOL:56260000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 207 | 2026-12-15 21:09:27 CST | `jin-testnet` | `PostPrices BTC:45849000000,ETH:1401230000,SOL:56240000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 208 | 2026-12-15 21:10:57 CST | `jin-testnet` | `PostPrices BTC:45788000000,ETH:1399820000,SOL:56200000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 209 | 2026-12-15 22:12:28 CST | `jin-testnet` | `PostPrices BTC:45593000000,ETH:1394350000,SOL:56080000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 210 | 2026-12-15 22:13:59 CST | `jin-testnet` | `PostPrices BTC:45372000000,ETH:1392860000,SOL:56020000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 211 | 2026-12-15 22:15:30 CST | `jin-testnet` | `PostPrices BTC:45286000000,ETH:1389570000,SOL:55960000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 212 | 2026-12-15 22:17:01 CST | `jin-testnet` | `PostPrices BTC:45349000000,ETH:1389390000,SOL:55900000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 213 | 2026-12-15 23:18:32 CST | `jin-testnet` | `PostPrices BTC:44747000000,ETH:1375460000,SOL:54980000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 214 | 2026-12-15 23:20:03 CST | `jin-testnet` | `PostPrices BTC:44693000000,ETH:1374590000,SOL:54940000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 215 | 2026-12-15 23:21:34 CST | `jin-testnet` | `PostPrices BTC:44752000000,ETH:1376740000,SOL:54960000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 216 | 2026-12-15 23:23:05 CST | `jin-testnet` | `PostPrices BTC:44822000000,ETH:1379510000,SOL:55100000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 217 | 2026-12-16 00:24:36 CST | `jin-testnet` | `PostPrices BTC:45121000000,ETH:1391250000,SOL:55570000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 218 | 2026-12-16 00:26:07 CST | `jin-testnet` | `PostPrices BTC:45090000000,ETH:1391030000,SOL:55560000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 219 | 2026-12-16 00:27:38 CST | `jin-testnet` | `PostPrices BTC:45036000000,ETH:1389680000,SOL:55530000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 220 | 2026-12-16 00:29:09 CST | `jin-testnet` | `PostPrices BTC:44973000000,ETH:1386660000,SOL:55450000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 221 | 2026-12-16 01:30:39 CST | `jin-testnet` | `PostPrices BTC:44871000000,ETH:1385740000,SOL:55370000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 222 | 2026-12-16 01:32:10 CST | `jin-testnet` | `PostPrices BTC:44901000000,ETH:1387250000,SOL:55460000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 223 | 2026-12-16 01:33:41 CST | `jin-testnet` | `PostPrices BTC:44905000000,ETH:1387080000,SOL:55470000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 224 | 2026-12-16 01:35:12 CST | `jin-testnet` | `PostPrices BTC:44839000000,ETH:1386800000,SOL:55480000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 225 | 2026-12-16 02:36:42 CST | `jin-testnet` | `PostPrices BTC:45381000000,ETH:1404560000,SOL:55900000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 226 | 2026-12-16 02:38:13 CST | `jin-testnet` | `PostPrices BTC:45328000000,ETH:1402890000,SOL:55860000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 227 | 2026-12-16 02:39:44 CST | `jin-testnet` | `PostPrices BTC:45336000000,ETH:1402900000,SOL:55860000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 228 | 2026-12-16 02:41:15 CST | `jin-testnet` | `PostPrices BTC:45332000000,ETH:1402630000,SOL:55830000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 229 | 2026-12-16 03:42:45 CST | `jin-testnet` | `PostPrices BTC:45561000000,ETH:1409420000,SOL:56290000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 230 | 2026-12-16 03:44:27 CST | `jin-testnet` | `PostPrices BTC:45539000000,ETH:1408790000,SOL:56270000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 231 | 2026-12-16 03:45:58 CST | `jin-testnet` | `PostPrices BTC:45539000000,ETH:1409340000,SOL:56310000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 232 | 2026-12-16 03:47:30 CST | `jin-testnet` | `PostPrices BTC:45534000000,ETH:1409470000,SOL:56300000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 233 | 2026-12-16 04:49:01 CST | `jin-testnet` | `PostPrices BTC:45449000000,ETH:1407450000,SOL:56080000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 234 | 2026-12-16 04:50:32 CST | `jin-testnet` | `PostPrices BTC:45409000000,ETH:1406660000,SOL:56030000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 235 | 2026-12-16 04:52:02 CST | `jin-testnet` | `PostPrices BTC:45379000000,ETH:1405800000,SOL:56010000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 236 | 2026-12-16 04:53:33 CST | `jin-testnet` | `PostPrices BTC:45344000000,ETH:1404290000,SOL:55950000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 237 | 2026-12-16 05:55:04 CST | `jin-testnet` | `PostPrices BTC:45250000000,ETH:1402520000,SOL:55620000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 238 | 2026-12-16 05:56:35 CST | `jin-testnet` | `PostPrices BTC:45233000000,ETH:1402070000,SOL:55610000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 239 | 2026-12-16 05:58:05 CST | `jin-testnet` | `PostPrices BTC:45220000000,ETH:1400930000,SOL:55560000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 240 | 2026-12-16 05:59:36 CST | `jin-testnet` | `PostPrices BTC:45199000000,ETH:1398830000,SOL:55530000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 241 | 2026-12-16 07:01:08 CST | `jin-testnet` | `PostPrices BTC:45047000000,ETH:1402070000,SOL:55710000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 242 | 2026-12-16 07:02:39 CST | `jin-testnet` | `PostPrices BTC:44978000000,ETH:1400440000,SOL:55660000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 243 | 2026-12-16 07:04:09 CST | `jin-testnet` | `PostPrices BTC:44905000000,ETH:1399100000,SOL:55650000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 244 | 2026-12-16 07:05:40 CST | `jin-testnet` | `PostPrices BTC:44946000000,ETH:1399380000,SOL:55680000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 245 | 2026-12-16 08:11:08 CST | `jin-testnet` | `PostPrices BTC:44176000000,ETH:1375690000,SOL:54750000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 246 | 2026-12-16 08:12:38 CST | `jin-testnet` | `PostPrices BTC:44202000000,ETH:1376750000,SOL:54760000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 247 | 2026-12-16 08:14:09 CST | `jin-testnet` | `PostPrices BTC:44209000000,ETH:1377120000,SOL:54800000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 248 | 2026-12-16 08:18:49 CST | `jin-testnet` | `PostPrices BTC:44231000000,ETH:1379040000,SOL:54830000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 249 | 2026-12-16 09:21:26 CST | `jin-testnet` | `PostPrices BTC:44465000000,ETH:1387650000,SOL:55030000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 250 | 2026-12-16 09:22:57 CST | `jin-testnet` | `PostPrices BTC:44484000000,ETH:1388240000,SOL:55050000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 251 | 2026-12-16 09:24:28 CST | `jin-testnet` | `PostPrices BTC:44599000000,ETH:1390350000,SOL:55110000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 252 | 2026-12-16 09:25:58 CST | `jin-testnet` | `PostPrices BTC:44562000000,ETH:1390030000,SOL:55080000` | 0 | `` | 239800ugnot | FAILED rror Msg Traces:     0  |  |
+| 253 | 2026-12-16 09:54:10 CST | `jin-testnet` | `PostPrices BTC:44496000000,ETH:1386460000,SOL:55010000` | 1890639 | `0yRWyQ9eq8n16xVnXpKf20Xf5jWxka1Utd6IbPSdha8=` | 248800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xd32456c90f5eabc9f5eb15675e929fdb45dfe635b191ad54b5de886cf49d85af) |
+| 254 | 2026-12-16 09:54:17 CST | `jin-testnet` | `PostPrices BTC:44496000000,ETH:1386460000,SOL:55010000` | 1890641 | `AwMBQQnvgKDpVnHe0/MwIeHBG6B7oU9bCtQLf3Rbh+k=` | 248800ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x0303014109ef80a0e95671ded3f33021e1c11ba07ba14f5b0ad40b7f745b87e9) |
+| 255 | 2026-12-16 09:54:29 CST | `desk_trend` | `Close 9` | 0 | `` |  | FAILED no such open position |  |
+| 256 | 2026-12-16 09:54:29 CST | `desk_fade` | `Close 7` | 0 | `` |  | FAILED no such open position |  |
+| 257 | 2026-12-16 09:54:33 CST | `desk_hodl` | `Open ETH long 20000 adding ETH to the hold basket on the 12-16 dip, still no stops` | 1890646 | `MY9TLUekWnsTEtt3Khphv1VMHH6NDF9SEKWOFEUeAuI=` | 175200ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x318f532d47a45a7b1312db772a1a61bf554c1c7e8d0c5f5210a58e14451e02e2) |
+| 258 | 2026-12-16 09:54:37 CST | `desk_trend` | `Open BTC long 9000 re-entering BTC after banking the 12-16 profit, trend structure intact` | 1890647 | `gbzZpc33pVaIRZa3/yQydPpUPznoLB6g1KvsSJPqCIs=` | 149300ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0x81bcd9a5cdf7a556884596b7ff243274fa543f39e82c1ea0d4abec4893ea088b) |
+| 259 | 2026-12-16 09:54:44 CST | `desk_fade` | `Close 18` | 0 | `` |  | FAILED no such open position |  |
+| 260 | 2026-12-16 09:54:46 CST | `desk_trend` | `Close 17` | 1890649 | `swT5gp0OP+ANHQdaAqZ/axkEBChT1FmMxjrxRcO4HAU=` | 90700ugnot | ok | [verify](https://rpc.onyx.testnets.gno.land/tx?hash=0xb304f9829d0e3fe00d1d075a02a67f6b1904042853d4598cc63af145c3b81c05) |
 
-Total transactions: 186. Prices come from the public CoinGecko `simple/price` API.
+Total transactions: 260. Prices come from the public CoinGecko `simple/price` API.

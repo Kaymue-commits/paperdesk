@@ -38,7 +38,7 @@ def main():
     batch = ",".join("%s:%d" % (sym, micro(data[cid]["usd"])) for sym, cid in COINS.items())
     cmd = ["gnokey", "maketx", "call", "-pkgpath", PKG, "-func", "PostPrices",
            "-args", batch, "-args", "coingecko",
-           "-gas-fee", "43000ugnot", "-gas-wanted", "42000000",
+           "-gas-fee", "52000ugnot", "-gas-wanted", "50000000",
            "-broadcast", "-chainid", CHAIN, "-remote", REMOTE]
     cmd += (["-insecure-password-stdin"] if PASSFILE else []) + [KEY]
     if not send:
